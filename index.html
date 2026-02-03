@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>٩٩ ناوی خوای گەورە</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+        direction: rtl;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: #fff;
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #aaa;
+        font-size: 1.2rem;
+        margin-bottom: 50px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: linear-gradient(135deg, rgba(30, 30, 46, 0.95), rgba(20, 20, 35, 0.95));
+        border-radius: 20px;
+        padding: 40px 30px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        border-color: var(--card-color);
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, var(--card-color), transparent);
+        border-radius: 20px;
+        opacity: 0;
+        transition: opacity 0.4s;
+        z-index: -1;
+    }
+
+    .card:hover::before {
+        opacity: 0.3;
+    }
+
+    .card-number {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 2rem;
+        font-weight: bold;
+        color: rgba(255, 255, 255, 0.15);
+        font-family: 'Courier New', monospace;
+    }
+
+    .arabic-name {
+        font-size: 3rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--card-color);
+        text-shadow: 0 0 20px var(--card-glow);
+        line-height: 1.3;
+        font-family: 'Traditional Arabic', serif;
+    }
+
+    .kurdish-meaning {
+        text-align: center;
+        font-size: 1.3rem;
+        color: #ddd;
+        line-height: 1.6;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        border-right: 3px solid var(--card-color);
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    .modal-content {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        padding: 50px;
+        border-radius: 30px;
+        max-width: 600px;
+        width: 90%;
+        text-align: center;
+        position: relative;
+        border: 2px solid var(--card-color);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+
+    .close-btn:hover {
+        background: rgba(255, 0, 0, 0.3);
+        transform: rotate(90deg);
+    }
+
+    .modal-arabic {
+        font-size: 4rem;
+        color: var(--card-color);
+        margin-bottom: 30px;
+        text-shadow: 0 0 30px var(--card-glow);
+    }
+
+    .modal-kurdish {
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 20px;
+        line-height: 1.8;
+    }
+
+    .modal-number {
+        font-size: 1.5rem;
+        color: #888;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+        
+        h1 {
+            font-size: 2rem;
+        }
+        
+        .arabic-name {
+            font-size: 2.5rem;
+        }
+        
+        .modal-content {
+            padding: 30px;
+        }
+    }
+
+    /* Color variations for cards */
+    .card:nth-child(9n+1) { --card-color: #4ecca3; --card-glow: rgba(78, 204, 163, 0.4); }
+    .card:nth-child(9n+2) { --card-color: #f39c12; --card-glow: rgba(243, 156, 18, 0.4); }
+    .card:nth-child(9n+3) { --card-color: #a29bfe; --card-glow: rgba(162, 155, 254, 0.4); }
+    .card:nth-child(9n+4) { --card-color: #fd79a8; --card-glow: rgba(253, 121, 168, 0.4); }
+    .card:nth-child(9n+5) { --card-color: #74b9ff; --card-glow: rgba(116, 185, 255, 0.4); }
+    .card:nth-child(9n+6) { --card-color: #a29bfe; --card-glow: rgba(162, 155, 254, 0.4); }
+    .card:nth-child(9n+7) { --card-color: #ffeaa7; --card-glow: rgba(255, 234, 167, 0.4); }
+    .card:nth-child(9n+8) { --card-color: #fab1a0; --card-glow: rgba(250, 177, 160, 0.4); }
+    .card:nth-child(9n+9) { --card-color: #ff7675; --card-glow: rgba(255, 118, 117, 0.4); }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <h1>٩٩ ناوی خوای گەورە</h1>
+        <p class="subtitle">﷽ ﷽ </p>
+
+
+    <div class="grid" id="namesGrid"></div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <div class="modal-arabic" id="modalArabic"></div>
+        <div class="modal-kurdish" id="modalKurdish"></div>
+        <div class="modal-number" id="modalNumber"></div>
+    </div>
+</div>
+
+<script>
+    const allahNames = [
+        { arabic: "اللّهُ", kurdish: "خوای گەورە، یەکتا، بێ هاوتا." },
+        { arabic: "الرَّحْمَنُ", kurdish: "بەخشندەو میهرەبان و بەسۆزو بەزەییە لەدونیا بەرانبەر بەهەموو شتێك لە بوونەوەردا." },
+        { arabic: "الرَّحِيمُ", kurdish: "بەخشندەو میهرەبان و بەسۆزو بەزەییە لەدوا ڕۆژدا بەرانبەر بە ئیمانداران و هەر شتێك كەخوا حەز بكا ڕەحمی پێ‌ بكات." },
+        { arabic: "الْمَلِكُ", kurdish: "هەمیشە پاشاو دەسەڵاتدارو سەرۆك و خاوەنی هەموو شتێكە لەبوونەوەرو دونیاو دواڕۆژدا." },
+        { arabic: "ٱلْقُدُّوسُ", kurdish: "زۆر پاك و بێگەرد و بێ‌ نەنگ و بێ‌كەم و كوڕی و هەڵەو ناتەواوییە." },
+        { arabic: "ٱلسَّلَامُ", kurdish: "زۆر ساغ و بێ‌ گەردو بێ‌ عەیب و ئاشتی خوازو ئاشتی دارو ‌و ئاشتی پەروەرە." },
+        { arabic: "ٱلْمُؤْمِنُ", kurdish: "ئەمیندارو ئەمیندەرو دڵنیا كەری بڕوادارو دروستكراوەكانیەتی لە زەبڕ دلێدان و زیان پێ‌ گەیاندنیان لە دونیاو دواڕۆژدا." },
+        { arabic: "ٱلْمُهَيْمِنُ", kurdish: "زۆر ئاگادارو چاودێرو دەسەلاتدارە بەسەر هەموو دروستكراو و بوونەوەردا." },
+        { arabic: "ٱلْعَزِيزُ", kurdish: "هەمیشە زاڵ و دەسەڵاتدارو بەهێزو بە توانایە بەسەر بوونەوەردا." },
+        { arabic: "ٱلْجَبَّارُ", kurdish: "زۆر دەسەڵاتدارو زەبر بەدەست و بەتواناو ناچاركەرُ." },
+        { arabic: "ٱلْمُتَكَبِّرُ", kurdish: "زۆر خۆ بەگەورە زان و زل و بەتواناو خۆ گەورە گرە كە لەخۆی دەوەشێتەوە." },
+        { arabic: "ٱلْخَالِقُ", kurdish: "دروست كەرو بەدیهێنەرە لە نەبوونەوە بۆ بوون." },
+        { arabic: "ٱلْبَارِئُ", kurdish: "وێنە كێش و نیگار كێش و نەخشە كێشە بەجوانترین شێوە." },
+        { arabic: "ٱلْمُصَوِّرُ", kurdish: "شێوەكێش و ڕووخساركێش و وێنەكێشی دروستكراوەكانە." },
+        { arabic: "ٱلْغَفَّارُ", kurdish: "زۆر لێخۆشبوو و لێبوردەو داپۆشەری گوناه و تاوانەكان." },
+        { arabic: "ٱلْقَهَّارُ", kurdish: "زۆر بەزەبرو بە دەسەڵات و بەتواناو بەحوكم." },
+        { arabic: "ٱلْوَهَّابُ", kurdish: "بەخشەرو بدەری بێ‌ ئەندازە بەهەموو دروستكراوەكان." },
+        { arabic: "ٱلرَّزَّاقُ", kurdish: "ڕزق و ڕۆزی و بژێوی دەری بێ‌ سنوورو كۆتا بەهەموو دروستكراوەكانی." },
+        { arabic: "ٱلْفَتَّاحُ", kurdish: "دەروو كەرەوەو واڵاكەری هەموو گەنجینەو دەروویەك." },
+        { arabic: "ٱلْعَلِيمُ", kurdish: "زاناو ئاگادارو بێ‌ سنوور بەهەموو شتە ئاشكراو پەنهانەكانی ژیان و بوونەوەر." },
+        { arabic: "ٱلْقَابِضُ", kurdish: "بگرو وێكهێنەرو گوشەری هەموو شتێكی بوونەوەر." },
+        { arabic: "ٱلْبَاسِطُ", kurdish: "ڕاكێشەرو فراوانكەرو لەدوو دەری ڕزق و ڕۆزی و پێویستیەكانی دروستكراوەكان." },
+        { arabic: "ٱلْخَافِضُ", kurdish: "دابەزێنەرو دانەوێنەرو نەویكەرو لێ‌ هێخەری پاشاو دەسەڵاتدارو زەبر بەدەستان." },
+        { arabic: "ٱلرَّافِعُ", kurdish: "بڵند كەرو بەرز كەرەوەو سەرخەرو دەست گرو بارگری هەموو شتەكان." },
+        { arabic: "ٱلْمُعِزُّ", kurdish: "بەهێزكەرو زاڵكەر، هێزو دەسەڵات بەخش بەهەر شتێك كەبیەوێت." },
+        { arabic: "ٱلْمُذِلُّ", kurdish: "زەلیل و زەبوونكەرو سەرشۆڕكەرو رسواكەروملكەچ پێكەرو سەر پێدانەوێن." },
+        { arabic: "ٱلسَّمِيعُ", kurdish: "بیسەرو گوێگری بی سنووری بوونەوەر." },
+        { arabic: "ٱلْبَصِيرُ", kurdish: "بینەرو دیدەی بێ‌ سنووری هەموو شتەكانی بوونەوەر." },
+        { arabic: "ٱلْحَكَمُ", kurdish: "دادوەرو دادگەرو فەرمانڕەواو ناوبژیوانی بەهەق و ڕاست." },
+        { arabic: "ٱلْعَدْلُ", kurdish: "دادگەرو دادپـەروەرو هەق و ڕاسـت و بێ‌ ستـەم و لاگـر." },
+        { arabic: "ٱللَّطِيفُ", kurdish: "زۆر بەسۆزو لوتف و بەخشندەو میهرەبان." },
+        { arabic: "ٱلْخَبِيرُ", kurdish: "زۆر زاناو پسپۆڕو شارەزا لەهەموو شتەكانی ژیان‌و بوونەوەر." },
+        { arabic: "ٱلْحَلِيمُ", kurdish: "زۆر نەرم و نیان و هێدی و هێواش و بەئارام و لەسەر خۆو بێ‌ پەلە." },
+        { arabic: "ٱلْعَظِيمُ", kurdish: "زۆر گەورەو مەزن و بەتواناو بەهێزو بەدەسەڵات و شكۆدار." },
+        { arabic: "ٱلْغَفُورُ", kurdish: "لێبوردەو لێخۆشبەرو گوناه و نهێنی داپۆش." },
+        { arabic: "ٱلشَّكُورُ", kurdish: "سوپاسگوزارو بەخشندەی خێرو چاكەو نازو نیعمەت." },
+        { arabic: "ٱلْعَلِيُّ", kurdish: "زۆر بەرزو بڵندو پایەدارو بەدەسەڵات." },
+        { arabic: "ٱلْكَبِيرُ", kurdish: "گەورەو بەدەسەڵاتی بێ‌ سنوور لەگەورەیی و دەسەڵاتدا." },
+        { arabic: "ٱلْحَفِيظُ", kurdish: "پارێزەری دروستكراوەكانی لە تیاچوون و لەناو چوون‌و لەزیان پێ‌ كەوتنیان." },
+        { arabic: "ٱلْمُقِيتُ", kurdish: "هێزبەخش و بژێوی دەر و تواناكەری دروستكراوەكانی." },
+        { arabic: "ٱلْحَسِيبُ", kurdish: "ژمێرەرو حیساب پێكەرو پێكەر بەحسابی هەموو شتێك." },
+        { arabic: "ٱلْجَلِيلُ", kurdish: "بەرزو بەڕێزو شكۆدار لەسەر هەموو بوونەوەر." },
+        { arabic: "ٱلْكَرِيمُ", kurdish: "زۆر سەخی و بەخشندەو بەڕێزو دەستكراوەو دەستڕۆو دەست واڵا." },
+        { arabic: "ٱلرَّقِيبُ", kurdish: "ئاگادارو چاودێرو پەیدار بەسەر هەموو بوونەوەردا." },
+        { arabic: "ٱلْمُجِيبُ", kurdish: "وەڵامدەرەوەی هەموو پرس و داوحوازو ئارەزووەكانی دروستكراوەكانی." },
+        { arabic: "ٱلْوَاسِعُ", kurdish: "زۆر فراوان و گوشادو بەسەلیقەو بەتوانا." },
+        { arabic: "ٱلْحَكِيمُ", kurdish: "زۆر داناو زاناو كارزان و كاربەجێ‌ و كار لەجێ‌‌و وردو لێزان." },
+        { arabic: "ٱلْوَدُودُ", kurdish: "زۆر بەسۆزو خۆشەویست و دۆستدار." },
+        { arabic: "ٱلْمَجِيدُ", kurdish: "زۆر پایە بەرزو سەر بەرزو سەر بڵندو شكۆدارو بەڕێز." },
+        { arabic: "ٱلْبَاعِثُ", kurdish: "زیندووكەرەوەو ژێنەرو نێرەرو گۆرەری سەرجەم دروستكراوەكانیەتی." },
+        { arabic: "ٱلشَّهِيدُ", kurdish: "شایەتو ئاگادارو زانای هەموو شتێك." },
+        { arabic: "ٱلْحَقُّ", kurdish: "ڕاست و دروست و هەق و هەقگۆ." },
+        { arabic: "ٱلْوَكِيلُ", kurdish: "پشت و پەناو، دابینكەرەو دەستەبەرو فەراهەمهێنەرە." },
+        { arabic: "ٱلْقَوِيُّ", kurdish: "زۆر بەتواناو بەهێزو بەدەسەڵات و زاڵە بەسەر بوونەوەریدا." },
+        { arabic: "ٱلْمَتِينُ", kurdish: "زۆر بەهێزو پتەو و بەتواناو قایم و نەگۆڕە." },
+        { arabic: "ٱلْوَلِيُّ", kurdish: "دۆست و پشتیوان و هاوكارو سەرپەرشتكار." },
+        { arabic: "ٱلْحَمِيدُ", kurdish: "ستایش كراو و سوپاس كراو، شایانی هەموو ستایشێكە." },
+        { arabic: "ٱلْمُحْصِي", kurdish: "ژمێرەرو ئاماركەری هەموو شتەكانی بوونەوەرە." },
+        { arabic: "ٱلْمُبْدِئُ", kurdish: "داهێنەرو دروستكەرو دەستپێكەری سەرەتای دروست كردن و بوونەوەرە." },
+        { arabic: "ٱلْمُعِيدُ", kurdish: "گێڕەوەو دووپات كەرەوەی خەلق و بوونەوەرە بۆ حاڵەتی پێشوو و سەرەتا." },
+        { arabic: "ٱلْمُحْيِي", kurdish: "زیندووكەرەوە، ژیان بەخشەر." },
+        { arabic: "ٱلْمُمِيتُ", kurdish: "مرێنەرو لەناو بەری گیانلەبەرانی هەموو بوونەوەرە." },
+        { arabic: "ٱلْحَيُّ", kurdish: "زیندوو، هەمیشە زیندووە، قەت نامرێت." },
+        { arabic: "ٱلْقَيُّومُ", kurdish: "هەمیشە ڕاگرو بەرپاو ڕاوەستاوو ئامادەباش و، ڕێكخەرو بەڕێوەبەری بوونەوەر." },
+        { arabic: "ٱلْوَاجِدُ", kurdish: "دروست كەرو بەدیهێنەرو فەراهەمهێنەری سەرجەم بوونەوەر، هەر لەكایەو هەر هەبوو." },
+        { arabic: "ٱلْمَاجِدُ", kurdish: "خاوەن پلەو پایەو شكۆو ڕێزی بێ‌ شومار." },
+        { arabic: "ٱلْوَاحِدُ", kurdish: "تاك و تەنیاو بێ‌ هاوەڵ و بێ‌ وێنە لە خودی خۆی و لەسەرجەم ناو و كردارو سیفەتە بەرزو بەڕێزەكانی." },
+        { arabic: "ٱلصَّمَدُ", kurdish: "بێ‌ نیازو مەبەست، جێی نیازو مەبەست‌و هیوای هەموو دروستكراوێكە، هەموو شتێك لە بوونەوەردا پیویستی بە." },
+        { arabic: "ٱلْقَادِرُ", kurdish: "زۆر بەتواناو بەدەسەڵات، دەتوانێ هەموو شتێك بكات." },
+        { arabic: "ٱلْمُقْتَدِرُ", kurdish: "سەرچاوەی هەموو هێزو دەسەڵات و توانایەك لە بوونەوەردا بۆ دروستكراوەكانی." },
+        { arabic: "ٱلْمُقَدِّمُ", kurdish: "پێشخەرو پێشهێنەر، هەموو شتێك دەزانێ‌ پێش هاتن و ڕودانی، دەتوانێ‌ هەموو شتێك پێش بخات." },
+        { arabic: "ٱلْمُؤَخِّرُ", kurdish: "دواخەری گشت ڕوداو و پێشهاتەكانە، دەتوانێ‌ هەموو شتێك لەكاتی خۆی ڕاگرێ‌ و دوا بخات." },
+        { arabic: "ٱلْأَوَّلُ", kurdish: "سەرەتاو یەكەمی هەموو شتێكە لە بووندا، هیچ شتێك لە بوونەوەر نەبووە، ئەو هەر هەبووەو بێ‌ سەرەتایە." },
+        { arabic: "ٱلْآخِرُ", kurdish: "كۆتاو دوماهی هەموو شتێكە، هیچ شتێك لە بوونەوەردا نامێنێ‌ و كۆتایی پێ‌ دێ‌، كەچی خوای گەورە هەر دەمێنێ‌ و بێ‌ كۆتایە." },
+        { arabic: "ٱلظَّاهِرُ", kurdish: "دیارو ئاشكراو هەیە، لە ڕێگەی بوونەوەرە بوونی خۆی دەنوێنێ‌‌و پەی پێ‌ دەبرێت." },
+        { arabic: "ٱلْبَاطِنُ", kurdish: "نهێنی و نادیارو بزرو پەردە پۆش و شاراوەو نادیدەیە لەبەر چاوی دروستكراوەكانی." },
+        { arabic: "ٱلْوَالِي", kurdish: "سەرپەرشتیارو پاشا و خاوەنی هەموو بوون و بوونەوەر." },
+        { arabic: "ٱلْمُتَعَالِي", kurdish: "زۆر بەرزو بەڕێزو پلەدارو بەدەسەڵات و خۆ بەرز گر." },
+        { arabic: "ٱلْبَرُّ", kurdish: "چاكەكارو بەخشندەی بێ‌ سنوور، نیكوكارو خێرخواز." },
+        { arabic: "ٱلتَّوَّابُ", kurdish: "زۆر لێخۆشبوو و تۆبە وەرگرو لێبوردەیە." },
+        { arabic: "ٱلْمُنْتَقِمُ", kurdish: "تۆڵە لێ سێنەرەوەی ستەمكاران و تاوانباران." },
+        { arabic: "ٱلْعَفُوُّ", kurdish: "لێبوردەو داپۆشەری گوناه و تاوان." },
+        { arabic: "ٱلرَّءُوفُ", kurdish: "زۆر بەسۆزو بەزەیی و بەڕەحمەت لەگەڵ دروستكراوەكانیدا." },
+        { arabic: "مَالِكُ ٱلْمُلْكِ", kurdish: "خاوەن و پاشاو فەرمانڕەوای هەموو ماڵ و موڵك و سەروەت و سامان و بوونێك لە بوونەوەردا." },
+        { arabic: "ذُو ٱلْجَلَالِ وَٱلْإِكْرَامُ", kurdish: "خاوەنی ئەو پەڕی ڕێزو پایەو شكۆ." },
+        { arabic: "ٱلْمُقْسِطُ", kurdish: "دادگەرو دادپەروەرو دادڕەو لە حوكم و دەسەڵات و بڕیارو دابەشكردندا." },
+        { arabic: "ٱلْجَامِعُ", kurdish: "كۆكەرەوەو گردكەرەوەو گشتگیری هەموو شتەكانی بوونەوەر." },
+        { arabic: "ٱلْغَنِيُّ", kurdish: "زۆر دەوڵەمەندو بێ‌ نیازو بێ‌ ئاوات و پێویستە لە هەموو شتێك." },
+        { arabic: "ٱلْمُغْنِي", kurdish: "دەوڵەمەندكەری خەڵك و بوونەوەرە، هەموو بوونەوەر پێویستی بە دەوڵەمەندی ئەوە." },
+        { arabic: "ٱلْمَانِعُ", kurdish: "بەرگری كار، پارێزكار، ڕێگرو مانەع." },
+        { arabic: "ٱلضَّارُّ", kurdish: "زیانبەخش و زیان گەیەنەرە بە هەر شتێك كە دەیەوێ‌." },
+        { arabic: "ٱلنَّافِعُ", kurdish: "سودبەخش و زۆر بەكەڵك و بەسوود بۆ هەموو بوونەوەر." },
+        { arabic: "ٱلنُّورُ", kurdish: "نورو ڕوناكی و چراو درەخشان و ڕوناككەرەوەی بوونەوەرە." },
+        { arabic: "ٱلْهَادِي", kurdish: "هیدایەت دەرو ڕێنمایی كەرو ڕاستكەرو ڕێپیشاندەری دروستكراوەكانە." },
+        { arabic: "ٱلْبَدِيعُ", kurdish: "ئافراندن و جوانكارو داهێنەری بوون و بوونەوەرە." },
+        { arabic: "ٱلْبَاقِي", kurdish: "هەمیشە بەردەوام و هەرماوەیەو قەت لەنێو ناچێت." },
+        { arabic: "ٱلْوَارِثُ", kurdish: "میراتگری هەموو بوون و بوونەوەر، هەموو شتێك لەنێو دەچێ‌ و هەر ئەو دەمێنێ‌." },
+        { arabic: "ٱلرَّشِيدُ", kurdish: "سەر ڕاست و ڕێناس و شارەزاو ڕێ‌ نیشاندەرو ڕاستە ڕێ‌ كارە." },
+        { arabic: "ٱلصَّبُورُ", kurdish: "زۆر بە ئارام و لەسەر خۆو خۆڕاگرە." }
+    ];
+
+    function createCards() {
+        const grid = document.getElementById('namesGrid');
+        
+        allahNames.forEach((name, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-number">${index + 1}</div>
+                <div class="arabic-name">${name.arabic}</div>
+                <div class="kurdish-meaning">${name.kurdish}</div>
+            `;
+            
+            card.addEventListener('click', () => openModal(index));
+            grid.appendChild(card);
+        });
+    }
+
+    function openModal(index) {
+        const modal = document.getElementById('modal');
+        const name = allahNames[index];
+        
+        document.getElementById('modalArabic').textContent = name.arabic;
+        document.getElementById('modalKurdish').textContent = name.kurdish;
+        document.getElementById('modalNumber').textContent = `ژمارە ${index + 1} لە ٩٩`;
+        
+        modal.classList.add('active');
+        
+        // Set modal color based on card color
+        const cardColor = getComputedStyle(document.querySelectorAll('.card')[index]).getPropertyValue('--card-color');
+        modal.querySelector('.modal-content').style.setProperty('--card-color', cardColor);
+    }
+
+    function closeModal() {
+        document.getElementById('modal').classList.remove('active');
+    }
+
+    // Close modal on background click
+    document.getElementById('modal').addEventListener('click', (e) => {
+        if (e.target.id === 'modal') {
+            closeModal();
+        }
+    });
+
+    // Close modal on ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+    // Initialize cards on page load
+    createCards();
+</script>
+
+
+</body>
+</html>
